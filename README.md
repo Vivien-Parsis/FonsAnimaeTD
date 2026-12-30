@@ -1,10 +1,10 @@
 # FonsAnimaeTD
 
-**FonsAnimaeTD** est un **Tower Defense 2D en pixel art** basé sur les **éléments** et leurs **synergies tactiques**.
+**FonsAnimaeTD** est un **Tower Defense 2D en pixel art** dans un univers **médiéval**, basé sur les **éléments** et leurs **synergies tactiques**.
 
-Vous bâtissez un réseau de tours élémentaires (**Eau**, **Air**, **Feu**, **Terre**, **Métal**) puis combinez les éléments entre eux (paliers à 2 et 3 éléments) pour créer des combos de contrôle, de fonte d'armure, de nettoyage de masse et d'exécution anti-boss face à des vagues d'ennemis de plus en plus spécialisés.
+Vous incarnez un **alchimiste / élémentaliste** chargé de défendre un **Cristal** sacré contre des vagues d'ennemis de plus en plus spécialisés. Le Cristal dispose d'un nombre de **PV variable selon la carte et vos bonus** ; s'il tombe à zéro, la partie est perdue. En canalisant et en combinant cinq éléments fondamentaux (**Eau**, **Air**, **Feu**, **Terre**, **Métal**) jusqu'aux paliers à 2 et 3 éléments, vous forgez des combos de contrôle, de fonte d'armure, de nettoyage de masse et d'exécution anti-boss.
 
-Le jeu est conçu pour être exécutable directement dans un **navigateur Web**, en **application de bureau (Electron)** ou hébergé via un conteneur **Docker (Nginx Alpine)**.
+Le jeu est conçu pour être exécutable directement dans un **navigateur Web** (desktop et mobile), en **application de bureau (Electron)** ou hébergé via un conteneur **Docker (Nginx Alpine)**.
 
 > [!NOTE]
 > **Statut du projet** : En cours de conception et d'initialisation. Ce `README.md` formalise la vision du jeu, la stack technique (**PixiJS + React + Vite + Electron + Docker**) et l'architecture cible avant le développement du moteur.
@@ -14,25 +14,33 @@ Le jeu est conçu pour être exécutable directement dans un **navigateur Web**,
 ## Sommaire de la documentation du projet
 
 - **[`tower.td`](tower.td)** — Catalogue complet des 14 tours (Tier 1, Tier 2, Tier 3), table des statuts/tags et points d'équilibrage ouverts.
-- *Documents prévus* : `PROJECT.md` (cahier des charges et feuille de route), `SOURCE.md` (registre des assets et licences), guides `config/`, `maps/` et `i18n/`.
+- **[`TODO.md`](TODO.md)** — Feuille de route détaillée par phases de développement (moteur, cartes, vagues, mobs, tours, contrôles desktop/mobile, HUD, packaging).
+- *Documents prévus* : `PROJECT.md` (cahier des charges détaillé), `SOURCE.md` (registre des assets et licences), guides `config/`, `maps/` et `i18n/`.
 
 ---
 
 ## Fonctionnement du jeu
 
-### 1. Contrôles & Ergonomie
-> **Périphériques cibles** : **FonsAnimaeTD** est pensé en priorité pour le **clavier et la souris** (placement précis sur grille, sélection rapide des tours, lecture des tooltips élémentaires).
+### 1. Objectif, Cartes & Modes de jeu
+- **Défense du Cristal** : En tant qu'alchimiste/élémentaliste, vous protégez un **Cristal** situé au bout du ou des chemins. Ses **PV initiaux dépendent de la carte choisie et des bonus actifs** (reliques, améliorations). Chaque ennemi qui atteint le Cristal lui inflige des dégâts.
+- **Cartes à un ou plusieurs chemins** : Les champs de bataille médiévaux proposent des tracés variés (chemin unique, multi-spawns, embranchements) déclinés en **plusieurs thèmes visuels** (remparts, forêt/marais, terres volcaniques, cols enneigés...).
+- **Deux modes de progression** :
+  - **Cartes à nombre de vagues fixe** : Résister jusqu'à la dernière vague (et son boss final) pour remporter la victoire.
+  - **Cartes Endless (infinies)** : Survivre au plus grand nombre de vagues possible face à une difficulté croissante et battre votre record.
 
-| Action | Commande prévue | Détail |
-| :--- | :--- | :--- |
-| **Sélectionner / Placer** | `Clic gauche` | Pose une tour sur une case constructible ou inspecte une tour existante |
-| **Annuler / Désélectionner** | `Clic droit` ou `Échap` | Annule le placement en cours ou ferme le panneau contextuel |
-| **Raccourcis tours de base** | `1` à `5` | Sélectionne rapidement Eau, Air, Feu, Terre ou Métal |
-| **Vitesse de simulation** | `Espace` / Bouton HUD | Alterne pause tactique et accélération (`×1`, `×2`) |
-| **Pause / Menu** | `Échap` | Met la simulation en pause et ouvre le menu |
-| **Plein écran** | `F11` (Electron) / Menu | Bascule entre mode fenêtré et plein écran |
+### 2. Contrôles & Ergonomie (Clavier/Souris & Mobile)
+> **Multi-supports** : **FonsAnimaeTD** est pensé pour être jouable aussi bien sur **ordinateur (clavier + souris)** que sur **mobile / tablette (tactile)**.
 
-### 2. Tours & Combinaisons élémentaires
+| Action | Desktop (Clavier / Souris) | Mobile (Tactile) | Détail |
+| :--- | :--- | :--- | :--- |
+| **Sélectionner / Placer** | `Clic gauche` | `Tap` (+ validation) | Pose une tour sur une case constructible ou inspecte une tour existante |
+| **Annuler / Désélectionner** | `Clic droit` ou `Échap` | `Tap` hors zone / bouton | Annule le placement en cours ou ferme le panneau contextuel |
+| **Raccourcis tours de base** | `1` à `5` | Barre tactile HUD | Sélectionne rapidement Eau, Air, Feu, Terre ou Métal |
+| **Vitesse de simulation** | `Espace` / Bouton HUD | Bouton HUD | Alterne pause tactique et accélération (`×1`, `×2`) |
+| **Pause / Menu** | `Échap` | Bouton HUD | Met la simulation en pause et ouvre le menu |
+| **Plein écran** | `F11` (Electron) / Menu | — | Bascule entre mode fenêtré et plein écran |
+
+### 3. Tours & Combinaisons élémentaires
 Le cœur du gameplay repose sur **5 tours de base** et leurs **combinaisons à 2 et 3 éléments** (détail complet dans [`tower.td`](tower.td)) :
 
 #### Tours de base (Tier 1)
@@ -55,7 +63,7 @@ Le cœur du gameplay repose sur **5 tours de base** et leurs **combinaisons à 2
 - **Pergélisol** (*Eau + Terre + Air*) : Contrôle de masse figeant brièvement les non-boss (1 fois) et appliquant une vulnérabilité physique.
 - **Impulsion** (*Eau + Air + Métal*) : Tour tactique à onde courte coupant temporairement les plaques ou boucliers réactifs des cibles `Trempées` et propageant un arc léger.
 
-### 3. Statuts & Synergies
+### 4. Statuts & Synergies
 Les tours ne se contentent pas d'additionner des dégâts bruts : elles préparent et exploitent des états partagés sur les ennemis :
 
 | Tag / Statut | Posé par | Exploité / Consommé par | Effet |
@@ -66,14 +74,14 @@ Les tours ne se contentent pas d'additionner des dégâts bruts : elles prépare
 | `Gel` / `Figé` | Glace, Pergélisol | Tours de burst / DPS physique | Immobilisation courte (1 fois par mob ; non-boss pour Pergélisol) + vulnérabilité. |
 | `Enracinement` | Ronce | Partage de dégâts | Bref arrêt du déplacement (1 fois par mob avec cooldown). |
 
-### 4. Ennemis, Blindage & Vagues *(à détailler)*
+### 5. Ennemis, Blindage & Vagues *(à détailler)*
 La diversité des tours répond à plusieurs archétypes de menaces prévus :
 - **Mobs standards & essaims** : Contenus par le contrôle de zone (**Eau**, **Tempête**, **Pergélisol**) et finis par **Air**.
 - **Blindés & Élites** : Affaiblis par **Terre**, **Magma**, **Magnétisme** et percés par **Métal**.
 - **Cibles à plaques / boucliers réactifs** : Neutralisés tactiquement par **Impulsion** sur cible `Trempée`.
 - **Boss** : Immunisés à certains contrôles de masse (ex. gel de **Pergélisol**) et cibles privilégiées du combo d'exécution **Obsidienne**.
 
-### 5. Séparation Moteur 2D (PixiJS) & HUD (React)
+### 6. Séparation Moteur 2D (PixiJS) & HUD (React)
 L'architecture sépare strictement trois couches :
 - **Simulation (TypeScript pur)** : Boucle déterministe, grille, pathfinding, vagues, statuts, cooldowns et calculs de dégâts — sans dépendance au rendu et testable unitairement.
 - **Rendu Pixel Art 2D (PixiJS)** : Affichage WebGL/WebGPU haute performance (`scaleMode: 'nearest'`, `roundPixels: true`) de la carte, des tours, des mobs, des projectiles et des effets élémentaires (chaînes, zones persistantes, ondes).
@@ -91,7 +99,7 @@ Comme pour mes projets précédents, l'équilibrage du jeu a vocation à être p
 | `config/enemies.json` | PV, vitesse, armure, boucliers/plaques réactives, immunités aux contrôles et récompenses. |
 | `config/waves.json` | Composition des vagues, cadence d'apparition, scaling et paliers de boss. |
 | `config/settings.json` | Paramètres par défaut (volume, affichage pixel-perfect, langue, accessibilité). |
-| `maps/*.json` | Définition des cartes (grille, points de spawn, chemin/sortie, emplacements constructibles). |
+| `maps/*.json` | Définition des cartes : thème médiéval, mode (`fixed` ou `endless`), PV de base du Cristal, un ou plusieurs chemins (spawns → Cristal) et emplacements constructibles. |
 
 ---
 
@@ -109,6 +117,7 @@ FonsAnimaeTD/
 │   └── preload.ts             # Pont IPC sécurisé (contextBridge)
 ├── index.html                 # Point d'entrée HTML5 (canvas PixiJS + racine React)
 ├── README.md                  # Documentation générale, architecture et déploiement
+├── TODO.md                    # Feuille de route et étapes de développement
 ├── tower.td                   # Catalogue formalisé des tours et synergies élémentaires
 ├── public/                    # Icônes statiques et assets publics
 └── src/
